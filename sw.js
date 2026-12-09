@@ -1,4 +1,4 @@
-const CACHE = 'pronto-v1';
+const CACHE = 'pronto-v3';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'outfit.woff2', 'icon-180.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('pronto-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
